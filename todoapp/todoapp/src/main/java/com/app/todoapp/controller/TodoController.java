@@ -13,7 +13,7 @@ import java.util.Map;
 
 @Controller
 @RequestMapping("/api/todos")
-@CrossOrigin()
+@CrossOrigin(origins = "http://localhost:3000")
 @RequiredArgsConstructor
 public class TodoController {
     private final TodoService todoService;
