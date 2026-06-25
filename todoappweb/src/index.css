@@ -1,0 +1,108 @@
+/* --- Y2K Bubblegum Pink & ADHD Drag Board --- */
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-primary: #4a0e17;
+  --y2k-pink: #ff4071;
+  --glossy-top: linear-gradient(to bottom, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 50%);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  overflow: hidden; /* Chặn scrollbar để tạo không gian bảng vẽ desktop */
+}
+
+.App {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Custom cái hộp tạo ở giữa */
+.card {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(15px);
+  border: 2px solid var(--glass-border) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 15px 35px rgba(255, 64, 113, 0.15) !important;
+}
+
+.card-header {
+  background: linear-gradient(to bottom, #ff7597 0%, #ff4071 50%, #d81b48 100%) !important;
+}
+
+/* --- STYLE MẢNH GIẤY NOTE KÉO THẢ (STICKY NOTE Y2K) --- */
+.y2k-sticky-note {
+  position: absolute;
+  width: 160px;
+  min-height: 160px;
+  background: linear-gradient(135deg, #fff6b7 0%, #fef190 100%); /* Màu giấy note vàng chanh bóng bẩy */
+  border: 1px solid rgba(220, 200, 50, 0.5);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255,255,255,0.6);
+  cursor: grab; /* Chuột hình bàn tay */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 100;
+  transition: box-shadow 0.2s ease;
+}
+
+.y2k-sticky-note:active {
+  cursor: grabbing; /* Bàn tay nắm lại khi đang giữ kéo */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Thanh nắm kéo phía trên note */
+.handle-drag {
+  text-align: center;
+  color: rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+}
+
+.note-body h6 {
+  color: #333;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+  word-wrap: break-word;
+}
+
+.note-body p {
+  color: #666;
+  font-size: 12px;
+  word-wrap: break-word;
+}
+
+/* Style khi note đã hoàn thành (Hóa thủy tinh trong suốt mờ) */
+.y2k-sticky-note.completed {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.3);
+  opacity: 0.6;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom mini buttons cho vừa miếng note */
+.y2k-sticky-note .btn {
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  border: none !important;
+  color: white !important;
+}
+
+.btn-outline-success { background: #00d2ff !important; } /* Xanh lơ */
+.btn-outline-danger { background: #ff4071 !important; } /* Hồng rực */
